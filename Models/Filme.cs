@@ -4,7 +4,7 @@ namespace ApiFilmes.Models
 {
     public class Filme
     {
-       19
+        
         public int Id { get; set; }
         [Required(ErrorMessage = "O título do filme é obrigatório")]
         public string Titulo { get; set; }
@@ -13,6 +13,6 @@ namespace ApiFilmes.Models
         public string Genero { get; set; }
         [Required]
         [Range(70,600, ErrorMessage = "A duração deve ter entre 70 e 600 minutos")]
-        public string Duracao { get; set; }
+        public int Duracao { get; set; }
     }
 }
