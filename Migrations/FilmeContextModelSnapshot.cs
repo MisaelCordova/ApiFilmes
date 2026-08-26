@@ -15,25 +15,28 @@ partial class FilmeContextModelSnapshot : ModelSnapshot
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "6.0.10")
-            .HasAnnotation("Relational:MaxIdentifierLength", 64);
+            .HasAnnotation("Npgsql:ValueGenerationStrategy", Npgsql.EntityFrameworkCore.PostgreSQL.Metadata.NpgsqlValueGenerationStrategy.IdentityByDefaultColumn)
+            .HasAnnotation("ProductVersion", "10.0.11")
+            .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         modelBuilder.Entity("ApiFilmes.Models.Filme", b =>
             {
                 b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                 b.Property<int>("Duracao")
-                    .HasColumnType("int");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Genero")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasColumnType("text");
 
                 b.Property<string>("Titulo")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 

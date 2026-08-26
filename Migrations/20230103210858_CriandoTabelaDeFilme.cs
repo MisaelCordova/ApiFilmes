@@ -9,26 +9,20 @@ public partial class CriandoTabelaDeFilme : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.AlterDatabase()
-            .Annotation("MySql:CharSet", "utf8mb4");
-
         migrationBuilder.CreateTable(
             name: "Filmes",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                Titulo = table.Column<string>(type: "longtext", nullable: false)
-                    .Annotation("MySql:CharSet", "utf8mb4"),
-                Genero = table.Column<string>(type: "longtext", nullable: false)
-                    .Annotation("MySql:CharSet", "utf8mb4"),
-                Duracao = table.Column<int>(type: "int", nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", Npgsql.EntityFrameworkCore.PostgreSQL.Metadata.NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                Titulo = table.Column<string>(type: "text", nullable: false),
+                Genero = table.Column<string>(type: "text", nullable: false),
+                Duracao = table.Column<int>(type: "integer", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("PK_Filmes", x => x.Id);
-            })
-            .Annotation("MySql:CharSet", "utf8mb4");
+            });
     }
 
     protected override void Down(MigrationBuilder migrationBuilder)

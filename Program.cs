@@ -4,10 +4,10 @@ using Microsoft.OpenApi;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectioStrinng = builder.Configuration.GetConnectionString("FilmeConnection");
+var connectionString = builder.Configuration["FilmeConnection"];
 
 builder.Services.AddDbContext<FilmeContext>(opts =>
-    opts.UseMySql(connectioStrinng, ServerVersion.AutoDetect(connectioStrinng)));
+    opts.UseNpgsql(connectionString));
 // Add services to the container.
 builder.Services.AddAutoMapper(_ => { }, AppDomain.CurrentDomain.GetAssemblies());
 
